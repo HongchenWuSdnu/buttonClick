@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>图片按钮切换示例</title>
+  <style>
+    /* 页面整体居中 & 背景 */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4ff, #ffe9f0);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .title {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #333;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #777;
+      margin-top: 10px;
+    }
+
+    /* 按钮外层容器，用来做动画 */
+    .img-button-wrapper {
+      display: inline-block;
+      padding: 16px 24px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .img-button-wrapper:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .img-button-wrapper:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 按钮图片本身 */
+    .img-button {
+      display: block;
+      width: 180px;         /* 可以根据图片大小调整 */
+      height: auto;
+      transition: opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">图片按钮切换示例</div>
+
+    <!-- 按钮区域 -->
+    <div class="img-button-wrapper" id="imgButtonWrapper">
+      <!-- 默认显示“正常状态”按钮图片 -->
+      <img
+        id="imgButton"
+        class="img-button"
+        src="btn-normal.png"
+        alt="图片按钮"
+      />
+    </div>
+
+    <div class="hint">提示：点击图片按钮试试～</div>
+  </div>
+
+  <script>
+    // 获取元素
+    const imgButton = document.getElementById('imgButton');
+    const imgButtonWrapper = document.getElementById('imgButtonWrapper');
+
+    // 两个状态下的图片路径（请根据你的实际文件路径修改）
+    const normalSrc = 'btn-normal.png'; // 正常状态
+    const activeSrc = 'btn-active.png'; // 被按下状态
+
+    // 当前是否处于“按下”状态的标记
+    let isActive = false;
+
+    // 点击事件：切换图片
+    imgButtonWrapper.addEventListener('click', () => {
+      isActive = !isActive;
+
+      // 为了有一点淡入淡出效果，先让图片透明再切换
+      imgButton.style.opacity = 0;
+
+      // 使用 setTimeout 制造一个很短的过渡时间
+      setTimeout(() => {
+        imgButton.src = isActive ? activeSrc : normalSrc;
+        imgButton.style.opacity = 1;
+      }, 120); // 数值可以根据喜好微调
+    });
+  </script>
+</body>
+</html>
